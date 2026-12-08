@@ -194,6 +194,9 @@ export default {
 					case "log":
 					case "delete":
 					case "warn":
+					case "kick":
+					case "ban":
+					case "escalate":
 						action = args[0].toUpperCase();
 						break;
 					default:
@@ -201,7 +204,10 @@ export default {
 							"Please provide one of the following arguments:\n" +
 								"- **log** (Log the message in mod action log channel)\n" +
 								"- **delete** (Log and delete the message)\n" +
-								"- **warn** (Log and delete message, warn user)\n\n" +
+								"- **warn** (Log and delete message, warn user)\n" +
+								"- **kick** (Log and delete message, kick user)\n" +
+								"- **ban** (Log and delete message, ban user)\n" +
+								"- **escalate** (Delete and warn; kick on the 3rd strike, ban on the 4th, within 30 days)\n\n" +
 								`The currently configured action is **${config?.wordlistAction?.action ?? "LOG"}**.`,
 						);
 						return;
@@ -242,7 +248,7 @@ export default {
 						`- **${message.prefix}filter remove** - Remove a word from the list.\n` +
 						`- **${message.prefix}filter list** - Send the current filter list.\n` +
 						`- **${message.prefix}filter message [message]** - Set the message sent when a message is matched.\n` +
-						`- **${message.prefix}filter action [log|delete|warn]** - Configure the action taken on filtered messages.\n` +
+						`- **${message.prefix}filter action [log|delete|warn|kick|ban|escalate]** - Configure the action taken on filtered messages.\n` +
 						`- **${message.prefix}filter test [phrase]** - Test whether a phrase matches your word list.`,
 				);
 				break;

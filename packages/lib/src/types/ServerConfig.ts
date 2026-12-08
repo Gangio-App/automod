@@ -43,7 +43,7 @@ class ServerConfig {
 
 	wordlistEnabled?: boolean;
 	wordlistAction?: {
-		action: "LOG" | "DELETE" | "WARN";
+		action: "LOG" | "DELETE" | "WARN" | "KICK" | "BAN" | "ESCALATE";
 		message: string;
 	};
 	wordlist?: { word: string; strictness: "SOFT" | "HARD" | "STRICT" | "REGEX" }[];

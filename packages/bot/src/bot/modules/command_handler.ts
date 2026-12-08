@@ -3,6 +3,7 @@ import { client, dbs } from "../../index";
 import fs from "fs";
 import path from "path";
 import { antispam, wordFilterCheck } from "./antispam";
+import { enforceSlowmode } from "./slowmode";
 import checkCustomRules from "./custom_rules/custom_rules";
 import MessageCommandContext from "../../struct/MessageCommandContext";
 import { fileURLToPath } from "url";
@@ -58,6 +59,7 @@ let commands: SimpleCommand[];
 
 				await getOwnMemberInServer(msg.channel.server);
 
+				if (!(await enforceSlowmode(msg))) return;
 				if (!(await antispam(msg))) return;
 				await checkCustomRules(msg);
 			} else {

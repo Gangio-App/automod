@@ -386,6 +386,9 @@ async function loadWordlist() {
                     <option value="LOG" ${action.action === "LOG" ? "selected" : ""}>Log only</option>
                     <option value="DELETE" ${action.action === "DELETE" ? "selected" : ""}>Delete</option>
                     <option value="WARN" ${action.action === "WARN" ? "selected" : ""}>Warn</option>
+                    <option value="KICK" ${action.action === "KICK" ? "selected" : ""}>Kick</option>
+                    <option value="BAN" ${action.action === "BAN" ? "selected" : ""}>Ban</option>
+                    <option value="ESCALATE" ${action.action === "ESCALATE" ? "selected" : ""}>Escalate: warn, kick on 3rd, ban on 4th</option>
                 </select></div>
                 <div class="form-field"><label>Action message:</label><input type="text" id="wl-message" value="${escHtml(action.message || "")}" placeholder="Optional message"></div>
             </div>

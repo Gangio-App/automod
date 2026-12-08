@@ -10,7 +10,7 @@ async function serversCollection() {
 }
 
 type WordlistEntry = { word: string; strictness: "SOFT" | "HARD" | "STRICT" | "REGEX" };
-type WordlistAction = { action: "LOG" | "DELETE" | "WARN"; message: string };
+type WordlistAction = { action: "LOG" | "DELETE" | "WARN" | "KICK" | "BAN" | "ESCALATE"; message: string };
 
 const MAX_WORD_LENGTH = 2000;
 
@@ -112,7 +112,7 @@ app.put("/dash/server/:server/wordlist/config", requireAuth({ permission: 2 }), 
 
 	if (body.enabled !== undefined) setFields["wordlistEnabled"] = !!body.enabled;
 	if (body.action !== undefined) {
-		if (!["LOG", "DELETE", "WARN"].includes(body.action)) return badRequest(res, "action must be LOG, DELETE, or WARN");
+		if (!["LOG", "DELETE", "WARN", "KICK", "BAN", "ESCALATE"].includes(body.action)) return badRequest(res, "action must be LOG, DELETE, WARN, KICK, BAN or ESCALATE");
 		setFields["wordlistAction.action"] = body.action;
 	}
 	if (body.message !== undefined) {
