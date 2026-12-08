@@ -86,3 +86,40 @@ app.post(
 		res.status(200).send({ success: true, user: body.user.toUpperCase(), token: sessionToken });
 	},
 );
+
+// ---- Gangio: log in with an existing Gangio session ----
+// The dashboard runs on the Gangio domain, so it can read the user's Gangio
+// session. We verify it once against the Gangio API (internal network) and
+// hand out a dashboard session. The Gangio token itself is never stored.
+const GANGIO_API_URL = (process.env["GANGIO_API_URL"] || "http://api:14702").replace(/\/$/, "");
+const gangioRatelimiter = new RateLimiter("/login/gangio", { limit: 10, timeframe: 60 });
+
+app.post(
+	"/login/gangio",
+	(...args) => gangioRatelimiter.execute(...args),
+	async (req: Request, res: Response) => {
+		const token = req.body?.token;
+		if (!token || typeof token != "string" || token.length > 256) return badRequest(res);
+
+		let me: { _id?: string; bot?: unknown } | null = null;
+		try {
+			const r = await fetch(`${GANGIO_API_URL}/users/@me`, { headers: { "x-session-token": token } });
+			if (r.ok) me = await r.json();
+		} catch (e) {
+			console.error("Gangio session check failed:", e);
+			return res.status(502).send({ error: "Couldn't reach Gangio. Try again in a moment." });
+		}
+		if (!me?._id || me.bot) return res.status(401).send({ error: "Your Gangio session has expired. Log in to Gangio again." });
+
+		const user = me._id.toUpperCase();
+		const sessionToken = crypto.randomBytes(48).toString("base64").replace(/=/g, "");
+		await (await sessions()).insertOne({
+			user,
+			token: sessionToken,
+			nonce: crypto.randomBytes(16).toString("hex"),
+			invalid: false,
+			expires: Date.now() + SESSION_LIFETIME,
+		});
+		res.status(200).send({ success: true, user, token: sessionToken });
+	},
+);

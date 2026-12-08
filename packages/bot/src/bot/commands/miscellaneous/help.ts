@@ -52,8 +52,8 @@ export default {
 		let searchInput = args.shift()?.toLowerCase();
 		if (!searchInput) {
 			let msg =
-				`## AutoMod Help\n` +
-				`Type \`${prefix}help [category]\` to view commands within a category, or \`${prefix}help [command]\` to learn more about a specific command. Visit [the documentation](<https://automod.vale.rocks/docs/automod>) for usage information and [the AutoMod server](https://stt.gg/automod) for help.\n\n`;
+				`## Gangio AutoMod Help\n` +
+				`Type \`${prefix}help [category]\` to view commands within a category, or \`${prefix}help [command]\` to learn more about a specific command. Manage everything in [the dashboard](<${process.env["WEB_UI_URL"]}>).\n\n`;
 
 			let total = 0;
 
@@ -97,7 +97,7 @@ export default {
 				if (!cmd) {
 					return message.reply(`I can't find any command or category matching \`${searchInput}\`.`);
 				} else {
-					let msg = `## AutoMod Help - ${cmd.name}\n` + `${cmd.description}\n\n` + `Documentation: <https://automod.vale.rocks/docs/automod/commands${cmd.documentation}>\n\n`;
+					let msg = `## Gangio AutoMod Help - ${cmd.name}\n` + `${cmd.description}\n\n` + "\n";
 
 					if (cmd.syntax) msg += `Syntax: \`${cmd.syntax.replace(/\{prefix\}/g, prefix)}\`\n`;
 					msg += "Aliases: " + (Array.isArray(cmd.aliases) && cmd.aliases.length > 0 ? `\`${cmd.aliases.join(`\`, \``)}\`` : "None");

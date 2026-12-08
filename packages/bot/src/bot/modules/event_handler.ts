@@ -123,7 +123,7 @@ client.on("serverCreate", async (server) => {
 	}
 	channel
 		.sendMessage({
-			content: `## Hey ${server.name}!\nThanks for trusting AutoMod to protect and manage your community.\nThis bot's prefix is "${DEFAULT_PREFIX}", but you can also @mention it instead.\nCheck out \`${DEFAULT_PREFIX}help\` to get started!\n\nFull setup guide: <https://automod.vale.rocks/docs/automod/setup>`,
+			content: `## Hey ${server.name}!\nThanks for adding Gangio AutoMod to protect and manage your community.\nThis bot's prefix is "${DEFAULT_PREFIX}", but you can also @mention it instead.\nCheck out \`${DEFAULT_PREFIX}help\` to get started!\n\nSet it up in the dashboard: <${process.env["WEB_UI_URL"]}>`,
 		})
 		.catch((e) => console.warn("Cannot send hello message:", e));
 });

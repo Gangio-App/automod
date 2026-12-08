@@ -5,13 +5,13 @@ import MessageCommandContext from "../../../struct/MessageCommandContext";
 export default {
 	name: "support",
 	aliases: ["donate", "tip"],
-	description: "Provides details regarding how to financially support AutoMod's development and hosting.",
+	description: "Where to get help with Gangio AutoMod.",
 	documentation: "/miscellaneous/support",
 	guildOnly: false,
 	category: CommandCategory.Miscellaneous,
 	run: async (message: MessageCommandContext) => {
 		message.reply({
-			content: "AutoMod is hosted and developed free of charge, but your financial support is greatly appreciated. You can support me via https://vale.rocks/support. Thank you so very much!",
+			content: `Need help with AutoMod? Ask in the Gangio Official Server or open the dashboard: <${process.env["WEB_UI_URL"]}>`,
 		});
 	},
 } as SimpleCommand;

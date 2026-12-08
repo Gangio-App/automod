@@ -4,7 +4,7 @@ import MessageCommandContext from "../../../struct/MessageCommandContext";
 import { parseUser, parseUserOrReply } from "../../util";
 
 const SYNTAX = "{prefix}pronouns [@user]";
-const SET_HINT = "Stoat only allows users to change their own pronouns, so AutoMod cannot set them. You can manage yours in your Stoat profile settings.";
+const SET_HINT = "Gangio only allows users to change their own pronouns, so AutoMod cannot set them. You can manage yours in your Gangio profile settings.";
 
 const escapeBackticks = (text: string) => text.replace(/`/g, "\\`");
 

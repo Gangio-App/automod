@@ -45,13 +45,13 @@ function switchTab(tab, pushState = true) {
 	if (pushState) history.pushState({ tab }, "", tabPaths[tab]);
 
 	const tabTitles = {
-		"general": "Server Settings | AutoMod",
-		"anti-spam": "Anti-Spam | AutoMod",
-		"vote": "Vote Moderation | AutoMod",
-		"infractions": "Infractions | AutoMod",
-		"logging": "Logging | AutoMod",
+		"general": "Server Settings | Gangio AutoMod",
+		"anti-spam": "Anti-Spam | Gangio AutoMod",
+		"vote": "Vote Moderation | Gangio AutoMod",
+		"infractions": "Infractions | Gangio AutoMod",
+		"logging": "Logging | Gangio AutoMod",
 	};
-	document.title = tabTitles[tab] || "Server Dashboard | AutoMod";
+	document.title = tabTitles[tab] || "Server Dashboard | Gangio AutoMod";
 
 	if (tab === "anti-spam" && !antispamLoaded) loadAntiSpam();
 	if (tab === "infractions" && !infractionsLoaded) loadInfractions();
@@ -334,7 +334,7 @@ function renderUserSection(key, title, items, editable) {
     ${
 			editable
 				? `<form class="inline-form" id="add-${key}-form">
-        <input type="text" id="${key}-input" placeholder="User ID" required>
+        <input type="text" id="${key}-input" placeholder="Gangio user ID" required>
         <button type="submit" class="btn btn-primary btn-sm">Add</button>
     </form>`
 				: ""
@@ -715,7 +715,7 @@ function renderInfractions(container, data, append = false) {
 			<section><h2>Infractions</h2>
 				<p class="field-desc">Showing ${items.length} of ${total} infractions.</p>
 				<form id="infraction-filter-form" class="inline-form">
-					<input type="text" id="inf-search" placeholder="Search by User ID" style="inline-size: 20ch;">
+					<input type="text" id="inf-search" placeholder="Search by user ID" style="inline-size: 20ch;">
 					<span class="inf-filter-checks">
 						<label><input type="checkbox" class="inf-action-check" value="warn" checked> Warn</label>
 						<label><input type="checkbox" class="inf-action-check" value="kick" checked> Kick</label>

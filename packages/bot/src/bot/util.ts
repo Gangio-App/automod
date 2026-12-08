@@ -452,7 +452,7 @@ const generateInfractionDMEmbed = (server: Server, _serverConfig: ServerConfig, 
 					: `\n**Ban expires** <t:${Math.round(infraction.expires / 1000)}:R>`
 				: "") +
 			(infraction.actionType == "ban"
-				? "\n\n**Reminder:** Circumventing this ban by using another account is a violation of [Stoat Policies](<https://stoat.chat/legal>) and may result in your accounts getting suspended from the platform."
+				? "\n\n**Reminder:** Circumventing this ban by using another account breaks Gangio's rules and may get your accounts suspended from Gangio."
 				: ""),
 	};
 

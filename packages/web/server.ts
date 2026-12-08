@@ -47,7 +47,7 @@ async function servePage(contentPath: string, basePath: string): Promise<Respons
 	return new Response(html, {
 		headers: {
 			"Content-Type": "text/html",
-			"Content-Security-Policy": `default-src 'self'; img-src 'self' https:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self' ${apiOrigin}; base-uri 'none'; form-action 'self';`,
+			"Content-Security-Policy": `default-src 'self'; img-src 'self' https:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self'; connect-src 'self' ${apiOrigin}; base-uri 'none'; form-action 'self';`,
 		},
 	});
 }

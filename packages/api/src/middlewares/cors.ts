@@ -1,7 +1,7 @@
 import type { Request, Response, NextFunction } from "express";
 import { app } from "..";
 
-const ALLOWED_ORIGIN = "https://automod.vale.rocks";
+const ALLOWED_ORIGIN = process.env["PUBLIC_WEB_ORIGIN"] || "https://gangio.chromemt2.fun";
 const ALLOWED_LOCAL = /^https?:\/\/(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/;
 
 app.use("*", (req: Request, res: Response, next: NextFunction) => {

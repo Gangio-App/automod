@@ -7,19 +7,31 @@ if (!isLoggedIn()) {
 		if (loadingEl) {
 			loadingEl.insertAdjacentHTML(
 				"beforebegin",
-				`<hgroup>
-				<h1>AutoMod Dashboard</h1>
-				<p>Manage AutoMod in your servers.</p>
-			</hgroup>`,
+				`<div class="g-head">
+				<hgroup>
+					<h1>Your servers</h1>
+					<p>Manage Gangio AutoMod in the servers you moderate.</p>
+				</hgroup>
+				<a class="btn btn-primary" id="add-bot" href="/discover" hidden>+ Add AutoMod to a server</a>
+			</div>`,
 			);
 		}
+		request("GET", "/stats")
+			.then((st) => {
+				const a = document.getElementById("add-bot");
+				if (a && st.botId) {
+					a.href = "/bot/" + encodeURIComponent(st.botId);
+					a.hidden = false;
+				}
+			})
+			.catch(() => {});
 		try {
 			const data = await request("GET", "/dash/servers");
 			const servers = (data.servers || []).sort((a, b) => b.perms - a.perms || a.name.localeCompare(b.name));
 			document.querySelector(".loading")?.remove();
 
 			if (!servers.length) {
-				main.innerHTML += `<p class="empty">You don't have access to any servers with AutoMod.<br>Invite the bot to a server you manage to get started.</p>`;
+				main.innerHTML += `<p class="empty">You don't moderate any servers with AutoMod yet.<br>Use <strong>Add AutoMod to a server</strong> above to invite it to a server you manage.</p>`;
 				return;
 			}
 

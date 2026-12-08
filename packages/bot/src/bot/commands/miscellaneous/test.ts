@@ -17,8 +17,8 @@ export default {
 					colour: "#9ee09c",
 					title: "Test Success!",
 					description: "You've successfully tested the bot. It works.",
-					url: "https://automod.vale.rocks",
-					icon_url: "https://automod.vale.rocks/assets/favicons/favicon.svg",
+					url: process.env["WEB_UI_URL"] || "https://gangio.chromemt2.fun/automod",
+					icon_url: "https://gangio.chromemt2.fun/favicon.svg",
 				},
 			],
 		});

@@ -35,7 +35,7 @@ export default {
 			case "disable": {
 				if (message.serverContext.discoverable) {
 					return message.reply(
-						"Your server is currently listed in Discover. As part of [Stoat's Discover Guidelines](<https://support.stoat.chat/kb/safety/discover-guidelines>), all servers on Discover are automatically enrolled into AutoMod's antispam features.",
+						"Your server is currently listed in Discover. Servers listed in Gangio Discover are automatically protected by AutoMod's antispam features.",
 					);
 				}
 
@@ -47,9 +47,9 @@ export default {
 			case "ls":
 			case "show": {
 				const rules = antispamEnabled?.automodSettings?.spam ?? [];
-				const dashboardUrl = process.env["WEB_UI_URL"] || "https://automod.vale.rocks";
+				const dashboardUrl = process.env["WEB_UI_URL"] || "https://gangio.chromemt2.fun/automod";
 				if (rules.length === 0) {
-					await message.reply(`No spam rules configured.\n\n[Open Dashboard](${dashboardUrl}/dashboard/${message.serverContext.id}/antispam) to create one.`);
+					await message.reply(`No spam rules configured.\n\n[Open Dashboard](${dashboardUrl}/${message.serverContext.id}/anti-spam) to create one.`);
 					break;
 				}
 				let output = "## Anti-Spam Rules\n";
@@ -61,7 +61,7 @@ export default {
 					const msg = rule.message ? rule.message.replace(/\|/g, "\\|") : "N/A";
 					output += `| ${trigger} | ${action} | ${msg} |\n`;
 				}
-				output += `\n[Open the web dashboard](${dashboardUrl}/dashboard/${message.serverContext.id}/antispam) to manage rules.`;
+				output += `\n[Open the web dashboard](${dashboardUrl}/${message.serverContext.id}/anti-spam) to manage rules.`;
 				await message.reply(output);
 				break;
 			}
